@@ -1,0 +1,73 @@
+{
+  "name": "argus",
+  "productName": "Argus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local SEO and AI-search audit for Windows. Crawl, free keyword research, and an action plan you can hand to Grok.",
+  "author": "Argus",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pack:win": "npm run build && electron-builder --win dir --x64 && bash scripts/stamp-win.sh"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "^5.2.8",
+    "@fontsource/fraunces": "^5.2.8",
+    "node-html-parser": "^7.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.2",
+    "postcss": "^8.4.49",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vitest": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.argus.audit",
+    "productName": "Argus",
+    "executableName": "Argus",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/main/**/*",
+      "dist/preload/**/*",
+      "dist/renderer/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "dist/main/index.js"
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "Argus",
+      "signAndEditExecutable": false,
+      "requestedExecutionLevel": "asInvoker"
+    }
+  }
+}

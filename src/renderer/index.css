@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 420px at 0% -10%, rgba(226, 177, 90, 0.08), transparent 55%),
+    #14160f;
+  color: #f4f0e4;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #34382c transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(226, 177, 90, 0.35);
+}

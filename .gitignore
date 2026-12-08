@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+data/
+preview-data/
+outbox/
+*.log
+.DS_Store
+*.tsbuildinfo
+.vite/
+coverage/
+*.zip
+*.exe
+.electron/
+.cache/
